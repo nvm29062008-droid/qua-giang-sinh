@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Mở quà Giáng Sinh 🎄</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="snow"></canvas>
+
+<h1>Sắp tới giáng sinh có chút quà cho mấy bạn nè
+</h1>
+<p>Nhập <b>TÊN</b> của bạn để tham gia</p>
+
+<input 
+    id="nameInput"
+    placeholder="Ví dụ: Minh"
+    autocomplete="off"
+/>
+
+<button onclick="goSpin()">Tiếp tục</button>
+
+<script>
+function goSpin() {
+    let name = document.getElementById("nameInput").value.trim();
+
+    // ❌ Không cho nhập họ tên (có khoảng trắng)
+    if (name.includes(" ")) {
+        alert("⚠️ Chỉ nhập TÊN thôi nha, không cần họ 😄");
+        return;
+    }
+
+    // ❌ Không nhập rỗng
+    if (!name) {
+        alert("Vui lòng nhập tên");
+        return;
+    }
+
+    // ❌ Tên quá dài
+    if (name.length > 12) {
+        alert("⚠️ Tên ngắn gọn thôi (tối đa 12 ký tự)");
+        return;
+    }
+
+    // ✨ Viết hoa chữ cái đầu
+    name = name.charAt(0).toUpperCase() + name.slice(1);
+
+    localStorage.setItem("playerName", name);
+    window.location.href = "spin.html";
+}
+</script>
+
+<script src="snow.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+body {
+    background: #1b5e20;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+
+    margin: 0;
+    padding-top: 60px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+input, button {
+    width: 90%;
+    max-width: 320px;
+    padding: 14px;
+    font-size: 16px;
+    border-radius: 6px;
+    border: none;
+    margin-top: 10px;
+}
+
+button {
+    background: red;
+    color: white;
+    cursor: pointer;
+}
+
+.gift-circle {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 30px 0;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+}
+
+#giftIcon {
+    font-size: 70px;
+}
+
+.gift-circle img {
+    display: none;
+    width: 70%;
+    height: 70%;
+    object-fit: contain;
+}
+
+#result {
+    font-size: 18px;
+    margin-top: 15px;
+}
+
+/* 🔔 TOAST */
+#toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: black;
+    color: white;
+    padding: 14px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    z-index: 99999;
+    display: none;
+}
+
+#toast.show {
+    display: block;
+}
+
+/* ❄️ TUYẾT */
+#snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+/* 📱 MOBILE */
+@media (max-width: 600px) {
+    .gift-circle {
+        width: 180px;
+        height: 180px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+}
+
+
+/* 🎁 ANIMATION */
+@keyframes shake {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(5deg); }
+    50% { transform: rotate(-5deg); }
+    75% { transform: rotate(4deg); }
+    100% { transform: rotate(0deg); }
+}
+
+@keyframes reveal {
+    0% {
+        transform: scale(1) rotateY(0);
+    }
+    50% {
+        transform: scale(1.15) rotateY(90deg);
+    }
+    100% {
+        transform: scale(1) rotateY(0);
+    }
+}
+
+.gift-circle.shake {
+    animation: shake 0.8s ease-in-out;
+}
+
+.gift-circle.reveal {
+    animation: reveal 0.6s ease-out;
+}
+
+
