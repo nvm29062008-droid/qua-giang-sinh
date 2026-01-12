@@ -1,32 +1,145 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<title>Mở quà</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <title>Quay Lì Xì 🧧</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="tet-theme spin-page">
 
-<canvas id="snow"></canvas>
+<div class="container">
+    <div class="tet-decoration">
+        <span class="lantern">🏮</span>
+        <span class="flower">🌸</span>
+        <span class="lantern">🏮</span>
+    </div>
+    
+    <h1 class="tet-title" id="playerGreeting">🧧 Chào bạn! 🧧</h1>
+    <p class="subtitle">Quay số để nhận lì xì Tết</p>
 
-<h1>Trúng cái gì tặng cái đấy
-</h1>
+    <div class="slot-machine">
+        <div class="slot-container">
+            <div class="slot-digit" id="digit1">
+                <div class="digit-reel" id="reel1"></div>
+            </div>
+            <div class="slot-digit" id="digit2">
+                <div class="digit-reel" id="reel2"></div>
+            </div>
+            <div class="slot-digit" id="digit3">
+                <div class="digit-reel" id="reel3"></div>
+            </div>
+            <div class="comma">,</div>
+            <div class="slot-digit" id="digit4">
+                <div class="digit-reel" id="reel4"></div>
+            </div>
+            <div class="slot-digit" id="digit5">
+                <div class="digit-reel" id="reel5"></div>
+            </div>
+            <div class="slot-digit" id="digit6">
+                <div class="digit-reel" id="reel6"></div>
+            </div>
+            <div class="currency">đ</div>
+        </div>
+    </div>
 
-<div class="gift-circle" id="giftCircle">
-    <span id="giftIcon">🎁</span>
-    <img id="giftImage" src="" alt="">
+    <button class="btn-primary btn-spin" id="spinBtn" onclick="spin()">
+        <span>🎰 QUAY SỐ 🎰</span>
+    </button>
+
+    <div id="result" class="result-display"></div>
+
+    <div class="action-buttons">
+        <button class="btn-secondary" onclick="goHome()">🏠 Trang Chủ</button>
+        <button class="btn-secondary" onclick="showFullLeaderboard()">🏆 Bảng Xếp Hạng</button>
+    </div>
 </div>
 
-<button onclick="reveal()">MỞ QUÀ</button>
+<div id="confettiContainer"></div>
 
-<p id="result"></p>
+<div id="leaderboardModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeLeaderboard()">&times;</span>
+        <h2>🏆 Bảng Xếp Hạng 🏆</h2>
+        <div id="fullLeaderboard"></div>
+        <button class="btn-secondary" onclick="closeLeaderboard()">Đóng</button>
+    </div>
+</div>
 
-<div id="toast">📸 Nhớ cap màn hình gửi qua Mess cho Mazh nha, để tới giáng sinh nhận quà nha</div>
+<button id="musicToggle" class="music-toggle" onclick="toggleMusic()">🔇</button>
 
-<audio id="music" src="nhac.mp3"></audio>
+<audio id="bgMusic" loop>
+    <source src="nhac.mp3" type="audio/mpeg">
+</audio>
 
 <script src="script.js"></script>
-<script src="snow.js"></script>
+<script src="effects.js"></script>
+
+<script>
+let musicPlaying = false;
+
+function toggleMusic() {
+    const music = document.getElementById('bgMusic');
+    const btn = document.getElementById('musicToggle');
+    
+    if (musicPlaying) {
+        music.pause();
+        btn.textContent = '🔇';
+        musicPlaying = false;
+    } else {
+        music.play().catch(e => console.log('Music play failed:', e));
+        btn.textContent = '🔊';
+        musicPlaying = true;
+    }
+}
+
+function goHome() {
+    window.location.href = 'index.html';
+}
+
+function showFullLeaderboard() {
+    document.getElementById('leaderboardModal').style.display = 'block';
+    displayLeaderboard('fullLeaderboard');
+}
+
+function closeLeaderboard() {
+    document.getElementById('leaderboardModal').style.display = 'none';
+}
+
+function displayLeaderboard(containerId) {
+    const leaderboard = JSON.parse(localStorage.getItem('leaderboard') || '[]');
+    leaderboard.sort((a, b) => b.amount - a.amount);
+    
+    const container = document.getElementById(containerId);
+    if (leaderboard.length === 0) {
+        container.innerHTML = '<p class="empty-state">Chưa có ai nhận lì xì</p>';
+        return;
+    }
+    
+    let html = '<div class="leaderboard-list">';
+    
+    leaderboard.forEach((entry, index) => {
+        const medal = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : `${index + 1}.`;
+        html += `
+            <div class="leaderboard-item">
+                <span class="rank">${medal}</span>
+                <span class="name">${entry.name}</span>
+                <span class="amount">${entry.amount.toLocaleString('vi-VN')}đ</span>
+            </div>
+        `;
+    });
+    
+    html += '</div>';
+    container.innerHTML = html;
+}
+
+const playerName = localStorage.getItem('playerName');
+if (!playerName) {
+    window.location.href = 'index.html';
+} else {
+    document.getElementById('playerGreeting').textContent = `🧧 Chào ${playerName}! 🧧`;
+}
+</script>
+
 </body>
 </html>
