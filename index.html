@@ -2,56 +2,138 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <title>Mở quà Giáng Sinh 🎄</title>
+    <title>Lì Xì Tết 2026 🧧</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="tet-theme">
 
-<canvas id="snow"></canvas>
+<div class="container">
+    <div class="tet-decoration">
+        <span class="lantern">🏮</span>
+        <span class="flower">🌸</span>
+        <span class="lantern">🏮</span>
+    </div>
+    
+    <h1 class="tet-title">🧧 LÌ XÌ TẾT 2026 🧧</h1>
+    <p class="subtitle">Chúc Mừng Năm Mới - Vạn Sự Như Ý</p>
+    
+    <div class="input-container">
+        <p class="instruction">Nhập <b>TÊN</b> của bạn để nhận lì xì</p>
+        <input 
+            id="nameInput"
+            placeholder="Ví dụ: Minh"
+            autocomplete="off"
+            maxlength="12"
+        />
+        <button class="btn-primary" onclick="goSpin()">
+            <span>🎊 Nhận Lì Xì 🎊</span>
+        </button>
+    </div>
 
-<h1>Sắp tới giáng sinh có chút quà cho mấy bạn nè
-</h1>
-<p>Nhập <b>TÊN</b> của bạn để tham gia</p>
+    <div class="leaderboard-preview">
+        <h3>🏆 Bảng Xếp Hạng 🏆</h3>
+        <div id="leaderboardPreview"></div>
+        <button class="btn-secondary" onclick="showFullLeaderboard()">Xem Đầy Đủ</button>
+    </div>
+</div>
 
-<input 
-    id="nameInput"
-    placeholder="Ví dụ: Minh"
-    autocomplete="off"
-/>
+<div id="leaderboardModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeLeaderboard()">&times;</span>
+        <h2>🏆 Bảng Xếp Hạng 🏆</h2>
+        <div id="fullLeaderboard"></div>
+        <button class="btn-secondary" onclick="closeLeaderboard()">Đóng</button>
+    </div>
+</div>
 
-<button onclick="goSpin()">Tiếp tục</button>
+<button id="musicToggle" class="music-toggle" onclick="toggleMusic()">🔇</button>
+
+<audio id="bgMusic" loop>
+    <source src="nhac.mp3" type="audio/mpeg">
+</audio>
 
 <script>
+let musicPlaying = false;
+
+function toggleMusic() {
+    const music = document.getElementById('bgMusic');
+    const btn = document.getElementById('musicToggle');
+    
+    if (musicPlaying) {
+        music.pause();
+        btn.textContent = '🔇';
+        musicPlaying = false;
+    } else {
+        music.play().catch(e => console.log('Music play failed:', e));
+        btn.textContent = '🔊';
+        musicPlaying = true;
+    }
+}
+
 function goSpin() {
     let name = document.getElementById("nameInput").value.trim();
 
-    // ❌ Không cho nhập họ tên (có khoảng trắng)
     if (name.includes(" ")) {
         alert("⚠️ Chỉ nhập TÊN thôi nha, không cần họ 😄");
         return;
     }
 
-    // ❌ Không nhập rỗng
     if (!name) {
         alert("Vui lòng nhập tên");
         return;
     }
 
-    // ❌ Tên quá dài
     if (name.length > 12) {
         alert("⚠️ Tên ngắn gọn thôi (tối đa 12 ký tự)");
         return;
     }
 
-    // ✨ Viết hoa chữ cái đầu
     name = name.charAt(0).toUpperCase() + name.slice(1);
 
     localStorage.setItem("playerName", name);
     window.location.href = "spin.html";
 }
+
+function displayLeaderboard(containerId, limit = null) {
+    const leaderboard = JSON.parse(localStorage.getItem('leaderboard') || '[]');
+    leaderboard.sort((a, b) => b.amount - a.amount);
+    
+    const container = document.getElementById(containerId);
+    if (leaderboard.length === 0) {
+        container.innerHTML = '<p class="empty-state">Chưa có ai nhận lì xì</p>';
+        return;
+    }
+    
+    const displayList = limit ? leaderboard.slice(0, limit) : leaderboard;
+    let html = '<div class="leaderboard-list">';
+    
+    displayList.forEach((entry, index) => {
+        const medal = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : `${index + 1}.`;
+        html += `
+            <div class="leaderboard-item">
+                <span class="rank">${medal}</span>
+                <span class="name">${entry.name}</span>
+                <span class="amount">${entry.amount.toLocaleString('vi-VN')}đ</span>
+            </div>
+        `;
+    });
+    
+    html += '</div>';
+    container.innerHTML = html;
+}
+
+function showFullLeaderboard() {
+    document.getElementById('leaderboardModal').style.display = 'block';
+    displayLeaderboard('fullLeaderboard');
+}
+
+function closeLeaderboard() {
+    document.getElementById('leaderboardModal').style.display = 'none';
+}
+
+displayLeaderboard('leaderboardPreview', 5);
 </script>
 
-<script src="snow.js"></script>
 </body>
 </html>
